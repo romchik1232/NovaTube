@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; height: 100vh; }
+
+  .card {
+    position: relative; width: 420px; height: 300px; border-radius: 30px; overflow: hidden;
+    background: #070001;
+    border: 1px solid rgba(255,0,25,.24);
+    box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 90px rgba(255,0,20,.28);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    animation: pop .45s cubic-bezier(.2,1.2,.3,1) both;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  body.out .card { opacity: 0; transform: scale(1.05); }
+
+  /* живое красное свечение */
+  .glow { position: absolute; border-radius: 50%; filter: blur(46px); }
+  .g1 { width: 240px; height: 240px; background: #ff0015; left: -70px; top: -80px; opacity: .85; animation: drift1 3.6s ease-in-out infinite alternate; }
+  .g2 { width: 220px; height: 220px; background: #b80012; right: -80px; bottom: -90px; opacity: .85; animation: drift2 3.2s ease-in-out infinite alternate; }
+  .g3 { width: 160px; height: 160px; background: #ff1e38; left: 50%; top: 50%; margin: -80px 0 0 -80px; opacity: .24; animation: breathe 1.6s ease-in-out infinite; }
+  .shade { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(6,0,1,.58), rgba(6,0,1,.92) 78%); }
+
+  .logo, h1, p, .bar { position: relative; z-index: 1; }
+
+  .logo { width: 96px; height: 96px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; }
+  .logo img {
+    width: 100%; height: 100%; border-radius: 22px; display: block;
+    filter: drop-shadow(0 10px 26px rgba(255,0,25,.55));
+    animation: beat 1.6s ease-in-out infinite;
+  }
+
+  h1 { margin: 0; font-size: 36px; font-weight: 800; color: #fff; letter-spacing: 2px; animation: track .9s cubic-bezier(.2,.8,.2,1) both; }
+  h1 span { background: linear-gradient(90deg, #ff0019, #ff3b4f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { margin: 6px 0 22px; color: #b5858a; font-size: 12px; letter-spacing: 4px; animation: fade 1s ease both; }
+
+  .bar { width: 210px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .bar i { display: block; position: relative; height: 100%; width: 0; border-radius: 4px;
+    background: linear-gradient(90deg, #9e000f, #ff0019, #ff4757);
+    animation: load 1.6s cubic-bezier(.3,.1,.2,1) forwards; }
+  .bar i::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40px; left: -40px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+    animation: shine .9s linear infinite; }
+  #snow { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .ny-lights { position: absolute; top: 0; left: 0; right: 0; height: 26px; z-index: 2; pointer-events: none; display: none; }
+  body.ny .ny-lights { display: block; }
+  .ny-lights circle { animation: glowb 1.8s ease-in-out infinite; }
+  .ny-lights circle:nth-child(2n) { animation-delay: .6s; }
+  .ny-lights circle:nth-child(3n) { animation-delay: 1.2s; }
+  @keyframes glowb { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+
+  @keyframes pop    { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+  @keyframes beat   { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  @keyframes track  { from { opacity: 0; letter-spacing: 16px; } to { opacity: 1; letter-spacing: 2px; } }
+  @keyframes fade   { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes load   { to { width: 100%; } }
+  @keyframes shine  { to { left: 210px; } }
+  @keyframes drift1 { to { transform: translate(70px, 50px) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-60px, -45px) scale(1.1); } }
+  @keyframes breathe{ 0%,100% { opacity: .15; transform: scale(.9); } 50% { opacity: .4; transform: scale(1.2); } }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <div class="shade"></div>
+    <canvas id="snow" width="420" height="300"></canvas>
+    <svg class="ny-lights" viewBox="0 0 420 26">
+      <path d="M0,4 Q105,22 210,8 T420,4" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>
+      <circle cx="48" cy="11" r="3" fill="#ff2a3c"/><circle cx="105" cy="15" r="3" fill="#ffd166"/>
+      <circle cx="165" cy="12" r="3" fill="#ffffff"/><circle cx="235" cy="11" r="3" fill="#ff2a3c"/>
+      <circle cx="305" cy="15" r="3" fill="#ffd166"/><circle cx="368" cy="11" r="3" fill="#ff2a3c"/>
+    </svg>
+    <div class="logo"><img src="assets/icon.png" alt="NovaTube"></div>
+    <h1>Nova<span>Tube</span></h1>
+    <p id="sub">ЗАГРУЗКА</p>
+    <div class="bar"><i></i></div>
+  </div>
+  <script>
+    const now = new Date(), m = now.getMonth(), d = now.getDate();
+    const isWinter = m === 11 || m === 0 || m === 1;
+    const isNY = (m === 11 && d >= 15) || (m === 0 && d <= 15);
+    if (isNY) {
+      document.body.classList.add('ny');
+      document.getElementById('sub').textContent = 'С НОВЫМ ГОДОМ';
+    }
+    if (isWinter) {
+      const cv = document.getElementById('snow'), g = cv.getContext('2d');
+      const fl = Array.from({ length: 28 }, () => ({
+        x: Math.random() * 420, y: Math.random() * 300,
+        r: 1 + Math.random() * 2, vy: 0.4 + Math.random() * 0.9, p: Math.random() * 6
+      }));
+      (function loop(ts) {
+        requestAnimationFrame(loop);
+        g.clearRect(0, 0, 420, 300);
+        g.fillStyle = 'rgba(255,255,255,.65)';
+        for (const f of fl) {
+          f.y += f.vy; f.x += Math.sin(ts / 900 + f.p) * 0.3;
+          if (f.y > 304) { f.y = -4; f.x = Math.random() * 420; }
+          g.beginPath(); g.arc(f.x, f.y, f.r, 0, Math.PI * 2); g.fill();
+        }
+      })(0);
+    }
+  </script>
+</body>
+</html>

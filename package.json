@@ -1,0 +1,29 @@
+{
+  "name": "novatube",
+  "version": "1.0.0",
+  "description": "Stylish YouTube client",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.novatube.app",
+    "productName": "NovaTube",
+    "files": [
+      "main.js",
+      "preload.js",
+      "view-preload.js",
+      "inject.js",
+      "splash.html",
+      "ui/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": { "target": "nsis", "icon": "assets/icon.ico" }
+  }
+}

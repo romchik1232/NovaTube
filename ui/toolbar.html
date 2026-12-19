@@ -1,0 +1,199 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --acc: #ff172e;
+    --acc-soft: rgba(255, 23, 46, .16);
+    --acc-border: rgba(255, 40, 62, .38);
+    --surface: rgba(255, 255, 255, .045);
+    --surface-hover: rgba(255, 255, 255, .10);
+    --border: rgba(255, 255, 255, .075);
+    --text: #f2e4e6;
+    --muted: #b89ea2;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body {
+    height: 38px;
+    background: linear-gradient(180deg, #130204 0%, #070001 100%);
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 2px 0 12px;
+    font: 500 12px 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+    color: var(--text);
+    user-select: none;
+    border-bottom: 1px solid rgba(255, 25, 45, .15);
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: .2px;
+    margin-right: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand img {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(255, 0, 30, .5));
+  }
+  .brand-text span {
+    background: linear-gradient(90deg, #ff1a30, #ff5263);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ny-tag {
+    display: none;
+    font-size: 13px;
+    margin-left: -2px;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+    transition: transform .16s cubic-bezier(.2,.8,.2,1);
+    filter: drop-shadow(0 0 7px rgba(255, 215, 100, .6));
+  }
+  .ny-tag:hover { transform: scale(1.24) rotate(-6deg); }
+  .ny-tag:active { transform: scale(.88); }
+  body.ny .ny-tag { display: inline-block; }
+
+  /* Группа навигации */
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid var(--border);
+  }
+
+  /* Перетаскивается ТОЛЬКО эта пустая зона */
+  .drag { flex: 1; height: 100%; -webkit-app-region: drag; }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 24px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    padding: 0 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .12s ease;
+  }
+  button svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  button:hover:not(:disabled) { background: var(--surface-hover); color: #fff; }
+  button:active:not(:disabled) { transform: scale(.92); }
+  button:disabled { opacity: .28; cursor: default; }
+
+  .icon { width: 26px; height: 22px; padding: 0; border-radius: 6px; color: var(--muted); }
+  .icon:hover:not(:disabled) { color: #fff; background: rgba(255, 255, 255, .1); }
+
+  .pill {
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .pill:hover:not(:disabled) {
+    background: var(--acc-soft);
+    border-color: var(--acc-border);
+    color: #fff;
+  }
+
+  .win-group { display: flex; align-items: center; margin-left: 4px; height: 100%; }
+  .win {
+    width: 38px;
+    height: 37px;
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    color: var(--muted);
+  }
+  .win svg { width: 12px; height: 12px; stroke-width: 1.6; }
+  .win:hover { background: rgba(255, 255, 255, .09) !important; color: #fff; }
+  .win:active { transform: none; }
+  .win.close:hover { background: #e51c37 !important; color: #fff; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <img src="../assets/icon.png" alt="">
+    <span class="brand-text">Nova<span>Tube</span></span>
+    <span class="ny-tag" id="ny-tree-btn" title="Салют!">🎄</span>
+  </div>
+
+  <div class="nav-group">
+    <button class="icon" id="back" title="Назад">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="icon" id="forward" title="Вперёд">
+      <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <button class="icon" id="reload" title="Обновить">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+    </button>
+    <button class="icon" id="home" title="Главная">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+    </button>
+  </div>
+
+  <div class="drag"></div>
+
+  <button class="pill" id="translate" title="Перевод страницы">
+    <svg viewBox="0 0 24 24"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+    <span>Перевод</span>
+  </button>
+  <button class="pill" id="pip" title="Картинка в картинке">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+    <span>PiP</span>
+  </button>
+
+  <div class="win-group">
+    <button class="win" id="min" title="Свернуть">
+      <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/></svg>
+    </button>
+    <button class="win" id="max" title="Развернуть">
+      <svg viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1.2"/></svg>
+    </button>
+    <button class="win close" id="close" title="Закрыть">
+      <svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>
+    </button>
+  </div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const now = new Date(), m = now.getMonth(), d = now.getDate();
+  if ((m === 11 && d >= 15) || (m === 0 && d <= 15)) document.body.classList.add('ny');
+
+  $('ny-tree-btn').addEventListener('click', () => api.cmd('fireworks'));
+  ['back','forward','reload','home','translate','pip','min','max','close']
+    .forEach(n => $(n).addEventListener('click', () => api.cmd(n)));
+
+  document.addEventListener('keydown', e => { if (e.key === 'F12') api.cmd('devtools'); });
+
+  api.onState(s => {
+    $('back').disabled = !s.canBack;
+    $('forward').disabled = !s.canForward;
+  });
+</script>
+</body>
+</html>
