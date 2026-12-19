@@ -5,7 +5,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux"
   },
   "devDependencies": {
     "electron": "^33.0.0",
@@ -24,6 +25,12 @@
       "assets/**/*",
       "package.json"
     ],
-    "win": { "target": "nsis", "icon": "assets/icon.ico" }
+    "win": { "target": "nsis", "icon": "assets/icon.ico" },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "icon": "assets/icon.png",
+      "category": "AudioVideo",
+      "maintainer": "romchik1232 <romchik1232@users.noreply.github.com>"
+    }
   }
 }

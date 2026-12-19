@@ -6,6 +6,9 @@
     <a href="https://github.com/romchik1232/NovaTube/releases/latest">
       <img src="https://img.shields.io/badge/Скачать-Windows%20(.exe)-ff172e?style=for-the-badge&logo=windows&logoColor=white" alt="Скачать для Windows" />
     </a>
+    <a href="https://github.com/romchik1232/NovaTube/releases/latest">
+      <img src="https://img.shields.io/badge/Скачать-Linux%20(AppImage%20%2F%20.deb)-222226?style=for-the-badge&logo=linux&logoColor=white" alt="Скачать для Linux" />
+    </a>
   </p>
 </div>
 
@@ -51,6 +54,19 @@
 
 ```bash
 npm install
-npm start       # запуск в режиме разработки
-npm run dist    # сборка установщика Windows (.exe)
+npm start         # запуск в режиме разработки
+npm run dist      # сборка установщика Windows (.exe)
+npm run dist:linux # сборка для Linux (.AppImage и .deb)
 ```
+
+### Установка на Linux
+
+- **AppImage** (работает на любом дистрибутиве):
+  ```bash
+  chmod +x NovaTube-*.AppImage
+  ./NovaTube-*.AppImage
+  ```
+- **Debian / Ubuntu / Mint (`.deb`):**
+  ```bash
+  sudo apt install ./novatube_*_amd64.deb
+  ```
