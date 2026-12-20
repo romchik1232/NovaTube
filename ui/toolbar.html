@@ -15,11 +15,24 @@
   }
   * { box-sizing: border-box; margin: 0; }
   html, body {
-    height: 38px;
-    background: linear-gradient(180deg, #130204 0%, #070001 100%);
+    height: 100%;
+    background: transparent;
     overflow: hidden;
   }
-  body {
+  .shell {
+    height: 100%;
+    background: #050000;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 35, 55, .18);
+    overflow: hidden;
+  }
+  body.flat .shell {
+    border-radius: 0;
+    border: none;
+  }
+  .bar {
+    height: 38px;
+    background: linear-gradient(180deg, #130204 0%, #070001 100%);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -135,6 +148,8 @@
 </style>
 </head>
 <body>
+<div class="shell">
+<div class="bar">
   <div class="brand">
     <img src="../assets/icon.png" alt="">
     <span class="brand-text">Nova<span>Tube</span></span>
@@ -178,6 +193,8 @@
       <svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>
     </button>
   </div>
+</div>
+</div>
 
 <script>
   const $ = id => document.getElementById(id);
@@ -193,6 +210,7 @@
   api.onState(s => {
     $('back').disabled = !s.canBack;
     $('forward').disabled = !s.canForward;
+    document.body.classList.toggle('flat', Boolean(s.flat));
   });
 </script>
 </body>

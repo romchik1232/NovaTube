@@ -370,11 +370,26 @@ async function refreshCSS() {
 }
 
 // ---------- Разметка окна ----------
+function isFlatWindow() {
+  return fullscreenVideo || (win && !win.isDestroyed() && (win.isMaximized() || win.isFullScreen()));
+}
+
 function layout() {
   if (!win || !view || win.isDestroyed()) return;
   const [w, h] = win.getContentSize();
+  const flat = isFlatWindow();
   const top = fullscreenVideo ? 0 : TOOLBAR_H;
-  view.setBounds({ x: 0, y: top, width: w, height: h - top });
+  const pad = flat ? 0 : 1;
+  view.setBounds({
+    x: pad,
+    y: top,
+    width: Math.max(0, w - pad * 2),
+    height: Math.max(0, h - top - pad)
+  });
+  if (typeof view.setBorderRadius === 'function') {
+    view.setBorderRadius(flat ? 0 : 13);
+  }
+  sendState();
 }
 
 function sendState() {
@@ -383,7 +398,8 @@ function sendState() {
     const nav = view.webContents.navigationHistory;
     win.webContents.send('state', {
       canBack: nav.canGoBack(),
-      canForward: nav.canGoForward()
+      canForward: nav.canGoForward(),
+      flat: isFlatWindow()
     });
   } catch (err) {
     console.error('[sendState]', err);
@@ -409,7 +425,9 @@ function createMain() {
     height: settings.bounds.height,
     minWidth: 900, minHeight: 560,
     show: false, frame: false,
-    backgroundColor: '#000000',
+    transparent: true,
+    backgroundColor: '#00000000',
+    roundedCorners: true,
     icon: APP_ICON,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true }
   });
