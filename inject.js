@@ -165,6 +165,40 @@
   }
 
   let lastShortsSkip = 0;
+  function goShorts(dir) {
+    const sel = dir > 0
+      ? '#navigation-button-down button, ytd-shorts button[aria-label*="Next"], ytd-shorts button[aria-label*="Следующее"]'
+      : '#navigation-button-up button, ytd-shorts button[aria-label*="Previous"], ytd-shorts button[aria-label*="Предыдущее"]';
+    const btn = document.querySelector(sel);
+    if (btn && !btn.disabled) {
+      btn.click();
+      return true;
+    }
+    const sc = document.getElementById('shorts-container') || document.querySelector('ytd-shorts #shorts-container');
+    if (sc) {
+      sc.scrollBy({ top: dir * (sc.clientHeight || window.innerHeight), behavior: 'smooth' });
+      return true;
+    }
+    return false;
+  }
+
+  // Надёжное пролистывание Shorts колёсиком мыши и стрелками на Windows (не даём scroll-snap отпружинивать обратно)
+  let lastShortsWheel = 0;
+  window.addEventListener('wheel', e => {
+    if (!/^\/shorts(\/|$)/.test(location.pathname)) return;
+    if (Math.abs(e.deltaY) < 15) return;
+    const t = e.target;
+    if (t && t.closest && t.closest('ytd-engagement-panel-section-list-renderer, #anchored-panel, #panels, #comments, #nt-tr-panel, tp-yt-app-drawer, #guide-content, ytd-menu-popup-renderer, tp-yt-paper-dialog')) {
+      return; // внутри комментариев, меню или боковой панели — обычный скролл
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    const now = Date.now();
+    if (now - lastShortsWheel < 320) return;
+    lastShortsWheel = now;
+    goShorts(e.deltaY > 0 ? 1 : -1);
+  }, { capture: true, passive: false });
+
   function handleShortsAds() {
     if (!/^\/shorts(\/|$)/.test(location.pathname)) return;
     const active = document.querySelector('ytd-reel-video-renderer[is-active]');
@@ -182,14 +216,7 @@
     const now = Date.now();
     if (now - lastShortsSkip < 320) return;
     lastShortsSkip = now;
-
-    const nextBtn = document.querySelector('#navigation-button-down button, ytd-shorts button[aria-label*="Next"], ytd-shorts button[aria-label*="Следующее"]');
-    if (nextBtn) {
-      nextBtn.click();
-    } else {
-      const ev = new KeyboardEvent('keydown', { key: 'ArrowDown', code: 'ArrowDown', keyCode: 40, which: 40, bubbles: true });
-      (document.querySelector('ytd-shorts') || document).dispatchEvent(ev);
-    }
+    goShorts(1);
   }
 
   function handleAds() {

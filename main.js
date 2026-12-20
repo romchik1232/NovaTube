@@ -338,8 +338,9 @@ function buildCSS() {
   ytd-mini-game-card-view-model,
   mini-game-card-view-model { display: none !important; }
   
-  /* красные скруглённые скроллбары везде */
+  /* красные скруглённые скроллбары везде (кроме контейнера Shorts, чтобы не ломать скролл) */
   * { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+  ytd-shorts #shorts-container, #shorts-container.ytd-shorts { scrollbar-width: none !important; }
   *::-webkit-scrollbar { width: 12px !important; height: 12px !important; background: transparent !important; }
   *::-webkit-scrollbar-track { background: transparent !important; border-radius: 10px !important; }
   *::-webkit-scrollbar-corner { background: transparent !important; }
